@@ -1,29 +1,31 @@
 # Chapter 1: Networking Fundamentals (IP Address, CIDR, Subnets, Ports)
 
-Welcome to **Chapter 1** of **Module 1: Fundamentals of Networking**. This chapter establishes the core IP networking foundations required for DevOps engineering, system administration, and cloud architecture (AWS / Azure / GCP).
+Welcome to Chapter 1 of the Networking Mastery Lab. This chapter covers foundational networking concepts essential for system administration, DevOps, cloud engineering, and network architecture.
 
 ---
 
-## Chapter Topics & Navigation
+## Covered Topics
 
-Click any topic below to access the detailed notes, diagrams, and formulas:
+- [**IP Address**](docs/ip-address.md)
+  - IPv4 vs. IPv6 architecture and comparison
+  - Public vs. Private IP addressing
+  - Dotted-decimal to binary conversion mechanics
+  - Digital storage units reference (Bits, Bytes, KB, MB, GB, TB, PB, EB)
 
-* ### 1. [IP Addresses](./docs/ip-address.md)
-  Learn about IPv4 vs. IPv6, public vs. private IP ranges (RFC 1918), static vs. dynamic IP leasing, and cloud IP concepts (Elastic IPs, NAT Gateways).
+- [**CIDR (Classless Inter-Domain Routing)**](docs/cidr.md)
+  - CIDR block structure (Base IP & Prefix length)
+  - Understanding prefix masks and IP address pools
+  - Subnet vs. host IP designation rules
+  - Formula for calculating available IP addresses ($2^{(32 - \text{Prefix})}$)
 
-* ### 2. [CIDR Notation](./docs/cidr.md)
-  Master Classless Inter-Domain Routing (`/24`, `/16`, `/32`), subnet mask conversions, IP range calculations, and cloud VPC CIDR design best practices.
+- [**Subnets**](docs/subnets.md)
+  - Public vs. Private subnet architecture
+  - Subnetting design strategies: FLSM (Fixed Length) vs. VLSM (Variable Length)
+  - Key components: Route Tables, Internet Gateways (IGW), and NAT Gateways
+  - Trade-offs, advantages, and disadvantages of subnetting
 
-* ### 3. [Subnets](./docs/subnets.md)
-  Understand network segmentation, broadcast domains, public vs. private subnets, routing tables, and the **5 AWS-reserved IP addresses** per subnet.
-
-* ### 4. [Network Ports](./docs/ports.md)
-  Explore Layer 4 TCP vs. UDP ports, well-known port numbers (22, 80, 443, 3306, 5432, 6379, 8080), ephemeral client ports, and Linux port troubleshooting tools (`ss`, `lsof`, `nc`).
-
----
-
-## Chapter Learning Objectives
-
-1. Calculate total and usable IP addresses for any CIDR block in seconds.
-2. Design isolated VPC subnet topologies with public and private tiers across multiple Availability Zones.
-3. Identify standard service ports and troubleshoot firewalls, Security Groups, and NACLs efficiently.
+- [**Ports**](docs/ports.md)
+  - Layer 4 (Transport Layer) port mechanics & socket pairs
+  - Port classification: Well-Known (0–1023), Registered (1024–49151), Ephemeral (49152–65535)
+  - Essential DevOps port reference guide (SSH, HTTP/S, DNS, Databases, Monitoring)
+  - Connection-oriented TCP vs. connectionless UDP protocols

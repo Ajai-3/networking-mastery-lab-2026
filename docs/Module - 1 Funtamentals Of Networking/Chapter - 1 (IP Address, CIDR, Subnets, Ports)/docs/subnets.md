@@ -1,73 +1,61 @@
-# Subnets Guide (Networking & DevOps)
+# Subnet
 
-## What is a Subnet?
+A **Subnet** (short for subnetwork) is a smaller, logically divided network within a larger network (like a single network segment inside an office or home).
 
-A **Subnet (Subnetwork)** is a logical subdivision of an IP network. Dividing a large network into smaller subnetworks improves network performance, security, and management efficiency.
-
----
-
-## Why Use Subnets?
-
-1. **Security Isolation**: Group resources logically (e.g., isolate database servers in private subnets separate from web servers).
-2. **Reduced Network Congestion**: Limit broadcast domain traffic to localized subnets.
-3. **Improved Routing Efficiency**: Simplify route tables and traffic policies across regions and availability zones.
+Simply put, it is a small unit of a large network. We call it a subnet because it is a part of a larger network.
 
 ---
 
-## Anatomy of a Subnet Range
+## Public vs Private Subnets
 
-For any standard IPv4 subnet range (e.g., `10.0.1.0/24`):
+- **Public Subnet**: Uses an **Internet Gateway (IGW)** so internal devices can talk directly to and from the internet (e.g., public web servers).
+- **Private Subnet**: Has no direct internet access. Uses a **NAT Gateway** or **Route Table** rules so internal devices can securely send outgoing data without exposing themselves to incoming traffic (e.g., databases).
+
+---
+
+## Subnetting Design Methods: FLSM vs VLSM
+
+- **FLSM (Fixed Length Subnet Mask)**: Uses a single subnet mask to divide a network into equal-sized subnets.
+- **VLSM (Variable Length Subnet Mask)**: Uses custom subnet masks via a Route Table to create different-sized subnets and prevent wasted IPs.
+
+### The Cake Analogy for Subnets
+
+Think of **FLSM/VLSM** as *how you cut a cake*, and **Public/Private** as *where you put the pieces*.
+
+#### 1. How You Cut It (Design Method):
+- **FLSM**: Cutting the cake into 4 equal-sized slices.
+- **VLSM**: Cutting the cake into different-sized slices (a big slice for a busy room, a small slice for a quiet room).
+
+#### 2. Where You Put the Pieces (Accessibility):
+- **Put a slice near the front door** $\rightarrow$ **Public Subnet** (has an Internet Gateway for visitors).
+- **Put a slice in a locked safe** $\rightarrow$ **Private Subnet** (isolated behind a Route Table / NAT Gateway for secrets).
+
+> **The Logic**: You use VLSM or FLSM first to create the subnet sizes, then you assign an Internet Gateway or NAT Gateway to make each created subnet Public or Private.
 
 ![Subnet Diagram](../image/subnets.png)
 
-### Key Addresses in a Standard Subnet:
-* **Network Address**: First IP in the range (`10.0.1.0`). Identifies the subnet itself.
-* **Broadcast Address**: Last IP in the range (`10.0.1.255`). Used to send data to all hosts in the subnet.
-* **Usable Host Addresses**: Everything in between (`10.0.1.1` – `10.0.1.254`).
+**Subnetting** is the exact term for taking a large network and dividing it into smaller, separate pieces (subnets), which can then be designated as public or private.
 
 ---
 
-## AWS Reserved IP Addresses (Cloud Specific Rule)
+## Key Networking Components
 
-In traditional networking, **2 IP addresses** are reserved per subnet (Network & Broadcast).
-
-However, cloud providers like **AWS reserve 5 IP addresses** in every subnet (e.g., for `10.0.1.0/24`):
-
-| Reserved IP | Purpose / Function |
-| :--- | :--- |
-| `10.0.1.0` | **Network Address** |
-| `10.0.1.1` | **VPC Router** / Default Gateway |
-| `10.0.1.2` | **DNS Server** (AmazonProvidedDNS) |
-| `10.0.1.3` | **Future Use** (Reserved by AWS) |
-| `10.0.1.255` | **Network Broadcast Address** (AWS VPC does not support broadcast, but reserves it) |
-
-> [!NOTE]
-> For a `/24` subnet in AWS, you get $256 - 5 = 251$ usable IP addresses for your resources (EC2, RDS, ALB, etc.).
+- **Route Table**: The traffic rulebook or map for a subnet. It contains set rules (called routes) that determine where network traffic from your subnet is directed.
+- **Internet Gateway (IGW)**: A two-way door connecting your Public Subnet directly to the internet. Traffic can freely flow in from the internet and out to the internet.
+- **NAT Gateway (Network Address Translation)**: A one-way valve for your Private Subnet. Internal devices can send requests out to the internet (for updates/downloads), but external internet traffic cannot initiate a connection in.
 
 ---
 
-## Public Subnet vs. Private Subnet
+## Advantages & Disadvantages of Subnetting
 
-| Feature | Public Subnet | Private Subnet |
-| :--- | :--- | :--- |
-| **Internet Gateway (IGW) Route** | Has a direct route to `0.0.0.0/0` via IGW | No direct route to IGW |
-| **Public IP Auto-Assign** | Often enabled | Disabled |
-| **Outbound Internet Access** | Direct via Internet Gateway | Indirect via **NAT Gateway** / NAT Instance |
-| **Inbound Internet Access** | Allowed (if Security Group/NACL permits) | Blocked from public internet |
-| **Typical Use Cases** | Bastion Hosts, ALB, Public Web Frontends | Database Instances, Application Backend, Microservices |
+### Advantages
+1. **Security**: Enhances network protection by separating sensitive assets.
+2. **Privacy**: Keeps internal communications local and private.
+3. **Isolation**: Confines network issues and broadcast traffic to single segments.
 
----
-
-## Architecture Example: Multi-AZ Subnet Design
-
-In enterprise cloud deployment, subnets are distributed across multiple Availability Zones (AZs) for High Availability (HA):
-
-```
-VPC CIDR: 10.0.0.0/16
-├── Availability Zone A (us-east-1a)
-│   ├── Public Subnet A:  10.0.1.0/24
-│   └── Private Subnet A: 10.0.2.0/24
-└── Availability Zone B (us-east-1b)
-    ├── Public Subnet B:  10.0.3.0/24
-    └── Private Subnet B: 10.0.4.0/24
-```
+### Disadvantages
+1. **Complexity**: Managing multiple route tables and gateways is harder to set up and maintain.
+2. **Wasted IPs**: Every subnet reserves set addresses for system use, leaving fewer usable IPs.
+3. **Higher Cost**: Cloud NAT Gateways and extra physical hardware increase overall expenses.
+4. **Extra Latency**: Data traveling between subnets must cross a router, adding minor delays.
+5. **Harder Debugging**: Finding connection bugs requires checking multiple firewalls and routes.
