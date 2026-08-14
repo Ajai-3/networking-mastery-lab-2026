@@ -4,6 +4,14 @@
 
 The Data Link Layer receives data packets from the Network Layer and prepares them for transmission over physical local media.
 
+Converts the packet received from the Network Layer into frames.
+
+Whether you are connected via Ethernet or Wi-Fi, the Layer 3 IP Packet is still wrapped inside a Layer 2 Frame. The only difference is the type of Frame used for the physical medium:
+
+Ethernet Cable (Wired): Uses an Ethernet II Frame (IEEE 802.3).
+
+Wi-Fi (Wireless): Uses a Wi-Fi Frame (IEEE 802.11).
+
 * **Data Unit:** Data units at the Data Link Layer are called **Frames**.
 * **Implementation:** Embedded as software within the Network Interface Card (**NIC**) of a computer.
 * **Local Media:** Refers to physical link media connecting computers/networks—such as Copper wire, Optical fiber, or Air (for radio signals)—not multimedia content (audio/video).
