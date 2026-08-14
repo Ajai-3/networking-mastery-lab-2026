@@ -4,6 +4,14 @@ The **OSI Model (Open System Interconnection Model)** was introduced by the Inte
 
 In its basic form, two computer end-points connected via LAN cables (Network Media), connectors (RJ45), and Network Interface Cards (NICs) form a network. The OSI Model standardizes this process into **7 distinct layers**, where each layer is a package of protocols (rules and conventions).
 
+**Before initiating the request this 2 steps will happen**
+
+1 - **DNS Resolution**: Translates the human-readable domain name (like example.com) into an IP address. If the domain name does not exist or fails to resolve, the client cannot find the destination address, making it impossible to send the request.
+
+2 - **TCP Handshake (Connection Establishment)**: Performs a 3-way handshake (SYN $\rightarrow$ SYN-ACK $\rightarrow$ ACK) to establish a reliable connection between the client and server. This verifies that the server is online, reachable, and ready to receive data before any actual application traffic is transmitted.
+
+Protocol Accuracy: Note that the TCP handshake applies specifically to TCP-based protocols (like HTTP/HTTPS). UDP-based communication skips this step because it is connectionless.
+
 ---
 
 ## Covered Topics
