@@ -1,6 +1,8 @@
 #  <img src="https://cdn.simpleicons.org/wireshark/167FE5" width="40" height="40" /> NETWORKING - Complete Documentation
 This documentation covers the essential, beginner-friendly fundamentals of Computer Networking that **every DevOps engineer needs to know**. It provides a clear, step-by-step guide to core concepts — including IP addresses, CIDR, subnets, ports, the 7 layers of the OSI Model, TCP/UDP, DNS resolution, HTTP/HTTPS, packet routing, traffic control devices, diagnostic tools, and Linux essentials. After reading this guide, you will clearly understand how data travels across modern networks and how to inspect, manage, and troubleshoot networking infrastructure with confidence.
 
+![Networking Overview Diagram](image/networking.png)
+
 ---
 
 ## Table of Contents & Chapter Breakdown
