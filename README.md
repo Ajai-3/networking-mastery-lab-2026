@@ -1,13 +1,5 @@
 #  <img src="https://cdn.simpleicons.org/wireshark/167FE5" width="40" height="40" /> NETWORKING - Complete Documentation
-This documentation covers everything you need to know about Computer Networking. It provides a comprehensive guide to fundamental networking concepts, including the 7 layers of the OSI Model (Physical, Data Link, Network, Transport, Session, Presentation, and Application), protocols, packet routing, and DevOps networking practices. After reading this, you will fully understand how data travels across modern networks and how to inspect, manage, and troubleshoot networking infrastructure reliably.
-
----
-
-## About This Repository
-
-The **Networking Mastery Lab 2026** is an end-to-end, production-grade learning guide designed specifically for **DevOps Engineers, Cloud Architects, and Systems Administrators**. It bridges theoretical computer networking with real-world cloud infrastructure (AWS, Cloudflare, Vercel) and practical command-line troubleshooting.
-
-Each chapter features beginner-friendly analogies, technical deep-dives, visual diagrams, and real-world failure scenarios to make complex networking concepts intuitive and memorable.
+This documentation covers the essential, beginner-friendly fundamentals of Computer Networking that **every DevOps engineer needs to know**. It provides a clear, step-by-step guide to core concepts — including IP addresses, CIDR, subnets, ports, the 7 layers of the OSI Model, TCP/UDP, DNS resolution, HTTP/HTTPS, packet routing, traffic control devices, diagnostic tools, and Linux essentials. After reading this guide, you will clearly understand how data travels across modern networks and how to inspect, manage, and troubleshoot networking infrastructure with confidence.
 
 ---
 
@@ -85,7 +77,6 @@ This documentation was authored and compiled using authoritative specifications,
 2. **Cloud & Web Infrastructure Documentation:**
    - [AWS VPC Documentation](https://docs.aws.amazon.com/vpc/) — Security Groups, NACLs, Route Tables, Internet Gateways, NAT Gateways, and Elastic Load Balancing (ALB/NLB)
    - [Cloudflare Learning Center](https://www.cloudflare.com/learning/) — DNS Hierarchy, Anycast Routing, Reverse Proxies, and CDN Architecture
-   - [Vercel Networking & Custom Domain Guides](https://vercel.com/docs/concepts/projects/domains) — CNAME Alias Records and Anycast Edge routing
 
 3. **Web Standards & Developer Resources:**
    - [MDN Web Docs](https://developer.mozilla.org/) — HTTP Status Codes, Verbs, Headers, Cookies (`HttpOnly`/`Secure`), and CORS Policy
