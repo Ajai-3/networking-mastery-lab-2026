@@ -29,10 +29,10 @@ Protocol Accuracy: Note that the TCP handshake applies specifically to TCP-based
   - Encryption & Decryption: Security and data integrity using SSL protocol
 
 - [**Layer 5: Session Layer**](docs/session-layer.md)
-  - Connection setup, management, and termination using APIs like NetBIOS
-  - Authentication (verifying identity via user credentials)
-  - Authorization (verifying access permissions)
-  - Session Management (tracking data packets for separate web files)
+  - Connection Setup, Management, and Termination: Establishes, maintains, and terminates communication sessions using session services such as NetBIOS.
+  - Session Establishment: Starts a communication session between two applications.
+  - Session Management: Maintains active communication sessions between applications.
+  - Synchronization and Checkpoints: Adds checkpoints during communication to help resume from the last checkpoint if an interruption occurs.
 
 - [**Layer 4: Transport Layer**](docs/transport-layer.md)
   - Segmentation: Sequence numbers and port numbers for routing to correct applications
