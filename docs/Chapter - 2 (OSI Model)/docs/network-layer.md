@@ -9,6 +9,32 @@ The Network Layer handles the transmission of data segments across different net
 
 ---
 
+## From Segment to IP Packet
+
+When that data moves to the Network Layer:
+1. The Network Layer adds an **IP header**.
+2. The resulting unit is called an **IP packet**.
+
+![Transport Segment to IP Packet](../image/ip-packet.png)
+
+> **Remember:** Segment + IP header = IP packet.
+
+The Network Layer adds both **source** and **destination** IP addresses:
+* **Source IP:** Where the packet comes from.
+* **Destination IP:** Where the packet needs to go.
+
+### Simple Example: Source & Destination IP Addresses
+Suppose your laptop (`192.168.1.50`) opens a website hosted on a web server (`93.184.216.34`):
+
+* **Outbound Request (your laptop → web server):**
+  * **Source IP:** `192.168.1.50` (your laptop — where the packet comes from)
+  * **Destination IP:** `93.184.216.34` (the web server — where the packet needs to go)
+* **Inbound Response (web server → your laptop):**
+  * **Source IP:** `93.184.216.34` (the web server)
+  * **Destination IP:** `192.168.1.50` (your laptop)
+
+---
+
 ## Core Functions
 
 The Network Layer performs three primary functions:
